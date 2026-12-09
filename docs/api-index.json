@@ -91,7 +91,7 @@
         },
         {
             "name": "whereInIds",
-            "signature": "whereInIds(array $ids, bool $allowEmpty = false): self",
+            "signature": "whereInIds(iterable $ids, bool $allowEmpty = false): self",
             "group": "Core post constraints",
             "sets_args": [
                 "post__in"
@@ -104,7 +104,7 @@
         },
         {
             "name": "excludeIds",
-            "signature": "excludeIds(array $ids): self",
+            "signature": "excludeIds(iterable $ids): self",
             "group": "Core post constraints",
             "sets_args": [
                 "post__not_in"
@@ -130,7 +130,7 @@
         },
         {
             "name": "whereParentIn",
-            "signature": "whereParentIn(array $parentIds): self",
+            "signature": "whereParentIn(iterable $parentIds): self",
             "group": "Core post constraints",
             "sets_args": [
                 "post_parent__in"

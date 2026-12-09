@@ -70,8 +70,9 @@ trait HasPostConstraints
     /**
      * Set post inclusion list (`post__in`) for `WP_Query`.
      *
-     * This is opt-in. Non-integer values are filtered out; empty results do not mutate args
-     * unless allowEmpty is enabled.
+     * This is opt-in. Accepts IDs or post objects (`WP_Post`, `Timber\Post`), as an array or a
+     * collection, so transformed ACF relationship values can be passed directly. Order is kept.
+     * Other values are filtered out; empty results do not mutate args unless allowEmpty is enabled.
      *
      * WordPress ignores an empty `post__in`, so allowEmpty sets `post__in` to `[0]`, which
      * matches no posts. Use it when the list is a required constraint (e.g. editor-picked
@@ -81,13 +82,13 @@ trait HasPostConstraints
      *
      * See: https://developer.wordpress.org/reference/classes/wp_query/#post-page-parameters
      *
-     * @param array<int, mixed> $ids Candidate post IDs.
+     * @param iterable<mixed> $ids Post IDs or post objects.
      * @param bool $allowEmpty Match no posts when no valid IDs remain, instead of leaving args unchanged.
      * @return self
      */
-    public function whereInIds(array $ids, bool $allowEmpty = false): self
+    public function whereInIds(iterable $ids, bool $allowEmpty = false): self
     {
-        $normalizedIds = $this->normalizeIntList($ids);
+        $normalizedIds = $this->normalizePostIdList($ids);
 
         if ($normalizedIds === [] && !$allowEmpty) {
             $this->record('whereInIds', $normalizedIds, $allowEmpty);
@@ -104,18 +105,20 @@ trait HasPostConstraints
     /**
      * Set post exclusion list (`post__not_in`) for `WP_Query`.
      *
-     * This is opt-in. Non-integer values are filtered out; empty results do not mutate args.
+     * This is opt-in. Accepts IDs or post objects (`WP_Post`, `Timber\Post`), as an array or a
+     * collection, so already-shown posts can be excluded directly. Other values are filtered
+     * out; empty results do not mutate args.
      *
      * Sets: post__not_in
      *
      * See: https://developer.wordpress.org/reference/classes/wp_query/#post-page-parameters
      *
-     * @param array<int, mixed> $ids Candidate post IDs.
+     * @param iterable<mixed> $ids Post IDs or post objects.
      * @return self
      */
-    public function excludeIds(array $ids): self
+    public function excludeIds(iterable $ids): self
     {
-        $normalizedIds = $this->normalizeIntList($ids);
+        $normalizedIds = $this->normalizePostIdList($ids);
 
         if ($normalizedIds === []) {
             $this->record('excludeIds', $normalizedIds);
@@ -152,18 +155,19 @@ trait HasPostConstraints
     /**
      * Set parent inclusion list (`post_parent__in`) for `WP_Query`.
      *
-     * This is opt-in. Non-integer values are filtered out; empty results do not mutate args.
+     * This is opt-in. Accepts IDs or post objects (`WP_Post`, `Timber\Post`), as an array or a
+     * collection. Other values are filtered out; empty results do not mutate args.
      *
      * Sets: post_parent__in
      *
      * See: https://developer.wordpress.org/reference/classes/wp_query/#post-page-parameters
      *
-     * @param array<int, mixed> $parentIds Candidate parent IDs.
+     * @param iterable<mixed> $parentIds Parent post IDs or post objects.
      * @return self
      */
-    public function whereParentIn(array $parentIds): self
+    public function whereParentIn(iterable $parentIds): self
     {
-        $normalizedIds = $this->normalizeIntList($parentIds);
+        $normalizedIds = $this->normalizePostIdList($parentIds);
 
         if ($normalizedIds === []) {
             $this->record('whereParentIn', $normalizedIds);
