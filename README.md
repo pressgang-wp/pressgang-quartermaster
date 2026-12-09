@@ -506,6 +506,17 @@ editor-picked posts. WordPress ignores an empty `post__in`, so an empty list
 would otherwise return every post; with the flag, `post__in` becomes `[0]` and
 the query matches nothing. Without it, empty input still leaves args unchanged.
 
+`whereInIds()`, `excludeIds()` and `whereParentIn()` take IDs or post objects
+(`WP_Post`, `Timber\Post`), as an array or a collection such as Timber's
+`PostArrayObject`. Transformed ACF relationship values and posts already shown
+can be passed as they are; order is kept and missing (`null`) members drop out:
+
+```php
+$more = Quartermaster::posts('post')
+    ->excludeIds($featured)
+    ->limit(3);
+```
+
 
 ### Term metadata ordering
 
