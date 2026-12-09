@@ -4,13 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-09
+
 - `whereInIds()`, `excludeIds()` and `whereParentIn()` accept post objects (`WP_Post`, `Timber\Post`) and collections as well as IDs, so transformed ACF values and already-shown posts can be passed directly.
-
 - Correct the `get()` return PHPDoc to include IDs and ID/parent objects alongside posts.
-
 - Add term `whereMetaExists()` and `whereMetaNotExists()` helpers that omit value and type, matching post existence checks.
-
-
 - Added `first()` terminal returning the first matching post (or `null`) without modifying the builder.
 - Added `wherePageTemplate()` for matching pages by their `_wp_page_template` value.
 - `whereInIds()` accepts `allowEmpty: true`; an empty (or all-invalid) ID list then sets `post__in` to `[0]` so the query matches nothing instead of every post.
